@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legados de Impacto: Salma, Tereza e Fernanda</title>
+    
+    <!-- Tipografia Editorial do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM (VARIÁVEIS PREMIUM) --- */
+        :root {
+            --bg-canvas: #fcfaf7;       /* Off-white clássico de museu */
+            --bg-card: #ffffff;
+            --text-dark: #161616;       /* Quase preto para excelente contraste */
+            --text-muted: #534e4a;      /* Cinza quente para leitura longa */
+            --accent-gold: #c39c63;     /* Dourado elegante */
+            --accent-burgundy: #4a1521; /* Vinho profundo para destacar */
+            --accent-light: #f5ece2;    /* Bege suave de transição */
+            --font-display: 'Cinzel', serif;   /* Para títulos grandes e imponentes */
+            --font-serif: 'Lora', serif;       /* Para os blocos de texto biográficos */
+            --font-sans: 'Montserrat', sans-serif; /* Para navegação e tags */
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- RESET GLOBAL DE ENGENHARIA --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-dark);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- BARRA DE NAVEGAÇÃO FLUTUANTE --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(252, 250, 247, 0.9);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(195, 156, 99, 0.15);
+            z-index: 9999;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent-burgundy);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-brand:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-item a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .nav-item a:hover::after {
+            width: 100%;
+        }
+
+        .nav-item a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- HERO BANNER (INTRODUÇÃO) --- */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #100407 0%, #2e0d15 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 0 2rem;
+            margin-top: 0;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, rgba(16, 4, 7, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-style: italic;
+            font-weight: 300;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+        }
+
+        /* --- ESTRUTURA DAS BIOGRAFIAS (GRID DE ALTO PADRÃO) --- */
+        .biography-block {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 6rem;
+            align-items: center;
+            margin-bottom: 10rem;
+        }
+
+        .biography-block.reverse {
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        .bio-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .bio-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            border-bottom: 1px solid var(--accent-light);
+            padding-bottom: 0.5rem;
+            align-self: flex-start;
+        }
+
+        .bio-info h2 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: var(--accent-burgundy);
+            line-height: 1.1;
+        }
+
+        .bio-paragraph {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.25rem;
+            border-left: 2px solid var(--accent-gold);
+            padding-left: 1.5rem;
+            color: var(--accent-burgundy);
+            margin: 1.5rem 0;
+        }
+
+        /* --- MOLDURA PREMIUM DE IMAGEM --- */
+        .art-frame {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            background-color: var(--accent-light);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .art-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            filter: grayscale(10%) contrast(105%);
+            transition: var(--transition-smooth);
+        }
+
+        /* Detalhe estético: bordas flutuantes clássicas de galeria */
+        .art-frame::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            pointer-events: none;
+            z-index: 2;
+            transition: var(--transition-smooth);
+        }
+
+        /* Efeitos de Hover */
+        .art-frame:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 45px 80px rgba(74, 21, 33, 0.15);
+        }
+
+        .art-frame:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .art-frame:hover::before {
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border-color: var(--accent-gold);
+        }
+
+        /* --- FOOTER EXCLUSIVO --- */
+        .footer {
+            background-color: #0f0a0b;
+            color: #ffffff;
+            padding: 6rem 2rem 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(195, 156, 99, 0.2);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer p {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+            max-width: 500px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .footer-divider {
+            width: 50px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 2rem auto;
+        }
+
+        /* --- RESPONSIVIDADE PROFISSIONAL --- */
+        @media (max-width: 1024px) {
+            .biography-block, .biography-block.reverse {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                margin-bottom: 8rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .bio-info h2 {
+                font-size: 2.6rem;
+            }
+
+            .art-frame {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: absolute;
+            }
+
+            .nav-wrapper {
+                flex-direction: column;
+                gap: 1.25rem;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                height: auto;
+                padding: 10rem 1rem 6rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .gallery-container {
+                margin: 4rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Elegante -->
+    <header class="navbar">
+        <nav class="nav-wrapper">
+            <a href="#" class="nav-brand">Legados de Impacto</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#salma">Salma Hayek</a></li>
+                <li class="nav-item"><a href="#tereza">Tereza de Benguela</a></li>
+                <li class="nav-item"><a href="#fernanda">Fernanda Montenegro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Hero Impáctico -->
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="hero-tag">Exposição Digital</span>
+            <h1>Três Mulheres. Três Séculos.<br>O Mesmo Legado de Força.</h1>
+            <p>“A história não é apenas escrita pelo que fomos capazes de realizar, mas pela resistência silenciosa com que defendemos quem somos.”</p>
+        </div>
+    </section>
+
+    <!-- Galeria e Biografias Detalhadas -->
+    <main class="gallery-container">
+
+        <!-- BIOGRAFIA 1: SALMA HAYEK -->
+        <section id="salma" class="biography-block">
+            <div class="bio-info">
+                <span class="bio-subtitle">Cinema, Produção & Ativismo</span>
+                <h2>Salma Hayek</h2>
+                <p class="bio-paragraph">Nascida em Coatzacoalcos, no México, em 1966, Salma Hayek Pinault trilhou um caminho extraordinário de audácia e persistência. Após se consolidar como estrela de telenovelas em seu país de origem, ela tomou a arriscada decisão de migrar para Los Angeles no início da década de 1990. Naquela época, a indústria de Hollywood reservava pouquíssimos papéis de destaque a atrizes hispânicas, frequentemente limitando-as a estereótipos rasos.</p>
+                <blockquote class="bio-quote">"Quero que as pessoas entendam que as mulheres latinas podem fazer qualquer coisa."</blockquote>
+                <p class="bio-paragraph">Sua resposta ao sistema foi a emancipação artística. Salma fundou sua própria produtora, a <em>Ventanarosa</em>, e passou a desenvolver projetos que os grandes estúdios recusavam. O ápice desse esforço monumental foi a obra-prima <strong>Frida (2002)</strong>. Como produtora e atriz principal, ela enfrentou pressões severas para trazer à tela a vida complexa, bissexual e politizada da pintora mexicana Frida Kahlo. O filme foi um sucesso estrondoso de crítica, conquistou duas estatuetas do Oscar e rendeu a Salma a indicação de <strong>Melhor Atriz</strong>, imortalizando-a como a primeira mexicana a disputar a honraria.</p>
+                <p class="bio-paragraph">Paralelamente ao cinema, Salma tornou-se uma das ativistas humanitárias mais influentes da atualidade. Ela cofundou, ao lado de Beyoncé e da marca Gucci, a iniciativa global <strong>Chime for Change</strong>, canalizando dezenas de milhões de dólares para financiar a educação, serviços médicos e segurança jurídica para meninas e mulheres vulneráveis ao redor do globo.</p>
+            </div>
+            <div class="art-frame">
+                <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQVJ5Va3O07WjC3ofAvz3M0p5W2Y3d2pdGoXkYeHUfuS2HPXDdMldLf19pQLg0YytxxeGNqmJcMHLS3zsU" alt="Salma Hayek caracterizada como Frida Kahlo com flores vermelhas nos cabelos">
+            </div>
+        </section>
+
+        <!-- BIOGRAFIA 2: TEREZA DE BENGUELA -->
+        <section id="tereza" class="biography-block reverse">
+            <div class="art-frame">
+                <img src="https://www.historia.uff.br/impressoesrebeldes/2022/wp-content/uploads/2023/01/Fe%CC%81lix_Vallotton_1911_-_Femme_noire_assise_de_face-e1674770655459.jpeg" alt="Ilustração de perfil majestoso da Rainha Tereza de Benguela">
+            </div>
+            <div class="bio-info">
+                <span class="bio-subtitle">Soberania, Resistência & Administração</span>
+                <h2>Tereza de Benguela</h2>
+                <p class="bio-paragraph">No coração do século XVIII, em meio à barbárie institucionalizada do regime escravocrata do Brasil Colonial, ergueu-se uma das maiores estrategistas políticas da América do Sul: Tereza de Benguela. Após o assassinato de seu companheiro, José Piolho, Tereza assumiu com autoridade incontestável o governo do <strong>Quilombo do Quariterê</strong>, localizado na região do Rio Guaporé, no atual Mato Grosso.</p>
+                <blockquote class="bio-quote">"Sob o cetro da Rainha Tereza, Quariterê não era apenas refúgio; era um Estado independente."</blockquote>
+                <p class="bio-paragraph">A liderança de Tereza (conhecida respeitosamente por seus súditos como "Rainha Tereza") transformou Quariterê em um modelo de governança soberana e autossustentável que humilhou as forças militares da coroa portuguesa por mais de duas décadas. Ela implementou uma estrutura parlamentar inovadora: um conselho de líderes que se reunia semanalmente para debater leis e organizar a defesa comum. Sob sua gestão, o quilombo dominou a metalurgia, forjando suas próprias ferramentas agrícolas e armas a partir de ferros confiscados de vilas coloniais.</p>
+                <p class="bio-paragraph">O legado administrativo e de combate de Tereza foi tão profundo que ela se tornou o símbolo nacional da liderança feminina negra. No Brasil, o dia de sua morte, <strong>25 de julho</strong>, foi oficialmente instituído como o Dia Nacional de Teresa de Benguela e da Mulher Negra, eternizando sua memória como um farol de resistência contra a opressão histórica.</p>
+            </div>
+        </section>
+
+        <!-- BIOGRAFIA 3: FERNANDA MONTENEGRO -->
+        <section id="fernanda" class="biography-section biography-block">
+            <div class="bio-info">
+                <span class="bio-subtitle">Cultura, Teatro & Imortalidade</span>
+                <h2>Fernanda Montenegro</h2>
+                <p class="bio-paragraph">Arlette Pinheiro Esteves Torres, eternizada sob o nome de Fernanda Montenegro, nasceu no subúrbio do Rio de Janeiro em 1929. Considerada de forma unânime a <strong>"Primeira Dama do Teatro Brasileiro"</strong>, sua biografia artística confunde-se com o próprio amadurecimento cultural do Brasil no século XX. Pioneira absoluta, esteve presente nas primeiras transmissões da televisão brasileira e foi cofundadora do revolucionário <em>Teatro dos Sete</em>.</p>
+                <blockquote class="bio-quote">"A cultura é o oxigênio de uma nação. Sem arte, nós apenas sobrevivemos."</blockquote>
+                <p class="bio-paragraph">Sua consagração global incontestável ocorreu com o aclamado filme <strong>Central do Brasil (1998)</strong>, dirigido por Walter Salles. Com sua interpretação monumental e dolorosa da amargurada Dora, Fernanda capturou o coração do público mundial. O papel lhe rendeu o Urso de Prata em Berlim e a indicação histórica ao **Oscar de Melhor Atriz**, permanecendo até hoje como a única brasileira a disputar a categoria e a única indicada em toda a história por uma performance falada em língua portuguesa.</p>
+                <p class="bio-paragraph">Em 2021, Fernanda deu mais um passo definitivo rumo à história ao ser eleita para a Cadeira número 17 da **Academia Brasileira de Letras**, sucedendo o diplomata Affonso Arinos de Mello Franco. Ao ocupar um assento na ABL, ela consagrou a profissão de atriz ao patamar mais elevado da literatura nacional, cimentando seu papel imortal na preservação e defesa ferrenha da identidade artística brasileira.</p>
+            </div>
+            <div class="art-frame">
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcS6m_UvS_KJ7azlLLLna1GoAhnGrd-xl9JHyPLxuY0XURdkAug-LmCNXzHG9dIFozwSDL7wZ2eGnkWg-3A" alt="Fernanda Montenegro sorrindo com um prêmio internacional em mãos">
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Minimalista Premium -->
+    <footer class="footer">
+        <h3 class="footer-brand">Legados de Impacto</h3>
+        <p>Um tributo à grandeza daquelas que moldaram culturas, redefiniram limites e conquistaram a imortalidade histórica.</p>
+        <div class="footer-divider"></div>
+        <p>&copy; 2026 Todos os direitos reservados. Projetado sob os mais modernos conceitos de desenvolvimento web semântico.</p>
+    </footer>
+
+</body>
+</html>
